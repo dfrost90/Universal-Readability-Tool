@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <style>
+      body {
+        width: 280px;
+        padding: 15px;
+        font-family: sans-serif;
+        background: #f4f7f6;
+        margin: 0;
+      }
+      h3 {
+        margin: 0 0 10px 0;
+        color: #2c3e50;
+        font-size: 16px;
+        border-bottom: 1px solid #ddd;
+        padding-bottom: 5px;
+      }
+      .domain-label {
+        font-size: 10px;
+        color: #7f8c8d;
+        margin-bottom: 15px;
+        word-break: break-all;
+      }
+      .control-group {
+        margin-bottom: 12px;
+      }
+      label {
+        display: block;
+        font-size: 11px;
+        font-weight: bold;
+        color: #34495e;
+        text-transform: uppercase;
+      }
+      input[type='text'],
+      select {
+        width: 100%;
+        padding: 6px;
+        box-sizing: border-box;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+      }
+      input[type='range'] {
+        width: 100%;
+        cursor: pointer;
+      }
+      .val-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      span.value-display {
+        font-weight: bold;
+        color: #3498db;
+      }
+
+      /* Error Message Styling */
+      #errorDisplay {
+        margin-top: 10px;
+        padding: 8px;
+        background-color: #fdecea;
+        color: #d32f2f;
+        border-radius: 4px;
+        font-size: 11px;
+        display: none; /* Hidden by default */
+        border: 1px solid #ef9a9a;
+      }
+    </style>
+  </head>
+  <body>
+    <h3 id="header">Site Customizer</h3>
+    <div id="currentDomain" class="domain-label">Detecting domain...</div>
+
+    <div class="control-group">
+      <label>Target CSS Selector</label>
+      <input type="text" id="selectorInput" placeholder="e.g., #main or body" />
+    </div>
+
+    <div class="control-group">
+      <div class="val-row">
+        <label>Max Width (ch)</label
+        ><span id="widthVal" class="value-display">75</span>
+      </div>
+      <input type="range" id="widthInput" min="20" max="150" value="75" />
+    </div>
+
+    <div class="control-group">
+      <div class="val-row">
+        <label>Font Size (px)</label
+        ><span id="sizeVal" class="value-display">18</span>
+      </div>
+      <input
+        type="range"
+        id="sizeInput"
+        min="10"
+        Rel="max"
+        max="40"
+        value="18"
+      />
+    </div>
+
+    <div class="control-group">
+      <label>Font Family</label>
+      <select id="fontInput">
+        <option value="'Georgia', serif">Serif (Georgia)</option>
+        <option value="'Arial', sans-serif">Sans-Serif (Arial)</option>
+        <option value="'Courier New', monospace">Monospace</option>
+      </select>
+    </div>
+
+    <!-- Error message container -->
+    <div id="errorDisplay"></div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

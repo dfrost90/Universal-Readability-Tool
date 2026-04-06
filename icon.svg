@@ -1,0 +1,16 @@
+<svg width="128" height="12  8" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background: Modern Rounded Square -->
+  <rect x="10" y="10" width="108" height="108" rx="24" fill="#2c3e50" />
+  
+  <!-- The 'Aa' Typography Symbol (Serif Style) -->
+  <text x="50%" y="62%" 
+        font-family="Georgia, serif" 
+        font-size="65" 
+        fill="#3498db" 
+        text-anchor="middle" 
+        dominant-baseline="middle">Aa</text>
+  
+  <!-- The 'Adjustment' Accent (Representing the slider/control) -->
+  <rect x="85" y="30" width="12" height="6" rx="3" fill="#1abc9c" />
+  <circle cx="85" cy="33" r="4" fill="#ecf0f1" />
+</svg>
