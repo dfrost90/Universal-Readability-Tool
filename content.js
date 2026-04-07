@@ -3,21 +3,19 @@ function applyCustomStyles() {
 
   chrome.storage.sync.get([origin], (items) => {
     const settings = items[origin];
-    if (!settings) return;
+
+    // If no settings exist, or if the user toggled 'enabled' to false, STOP.
+    if (!settings || settings.enabled === false) {
+      return;
+    }
 
     try {
       const selector = settings.selector || '#main';
       const targetElement = document.querySelector(selector);
 
-      // Check if the element actually exists on this page
-      if (!targetElement) {
-        console.warn(
-          `[Readability Tool] Selector "${selector}" not found on this page.`
-        );
-        return;
-      }
+      if (!targetableElement) return; // Element not on this page
 
-      // Apply styles safely
+      // Apply the styles
       targetElement.style.maxWidth = settings.width + 'ch';
       targetElement.style.fontSize = settings.fontSize + 'px';
       targetElement.style.fontFamily = settings.fontFamily;
@@ -25,7 +23,7 @@ function applyCustomStyles() {
       targetElement.style.marginRight = 'auto';
       targetElement.style.lineHeight = '1.6';
     } catch (err) {
-      console.error('[Readability Tool] Error applying styles:', err);
+      console.error('[Readability Pro] Error applying styles:', err);
     }
   });
 }

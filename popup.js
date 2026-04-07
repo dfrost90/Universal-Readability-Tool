@@ -4,14 +4,14 @@ const selectorInput = document.getElementById('selectorInput');
 const widthInput = document.getElementById('widthInput');
 const sizeInput = document.getElementById('sizeInput');
 const fontInput = document.getElementById('fontInput');
+const enableToggle = document.getElementById('enableToggle'); // New!
 const errorDisplay = document.getElementById('errorDisplay');
 const widthVal = document.getElementById('widthVal');
 const sizeVal = document.getElementById('sizeVal');
 
-// 1. Initialize and Load Settings
+// 1. Load settings for the active tab
 chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
   if (!tabs[0]) return;
-
   try {
     const url = new URL(tabs[0].url);
     currentOrigin = url.origin;
@@ -25,6 +25,7 @@ chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
         widthInput.value = s.width || 75;
         sizeInput.value = s.fontSize || 18;
         fontInput.value = s.fontFamily || "'Georgia', serif";
+        enableToggle.checked = s.enabled !== false; // Default to true if undefined
       }
       updateDisplays();
     });
@@ -33,10 +34,9 @@ chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
   }
 });
 
-// 2. Helper: Show/Hide Error Messages
 function showError(msg) {
   errorDisplay.textContent = msg;
-  errorments.style.display = 'block';
+  errorDisplay.style.display = 'block';
 }
 
 function clearError() {
@@ -44,15 +44,13 @@ function clearError() {
   errorDisplay.style.display = 'none';
 }
 
-// 3. Helper: Validate CSS Selector
 function isValidSelector(selector) {
   if (!selector) return false;
   try {
-    // We try to create a dummy element and check if the selector works
     const dummy = document.createElement('div');
     dummy.setAttribute('data-test', 'true');
     document.body.appendChild(dummy);
-    document.querySelector(selector); // If this throws, catch block runs
+    document.querySelector(selector);
     document.body.removeChild(dummy);
     return true;
   } catch (e) {
@@ -65,13 +63,12 @@ function updateDisplays() {
   sizeVal.textContent = sizeInput.value;
 }
 
-// 4. Event Listeners with Error Handling
+// 2. The Save Function (Now includes 'enabled' state)
 const saveSettings = () => {
   const selector = selectorInput.value.trim();
 
-  // VALIDATION STEP
   if (!isValidSelector(selector)) {
-    showError('Invalid CSS Selector! Please check your syntax.');
+    showError('Invalid CSS Selector!');
   } else {
     clearError();
     const settings = {
@@ -79,21 +76,19 @@ const saveSettings = () => {
       width: parseInt(widthInput.value),
       fontSize: parseInt(sizeInput.value),
       fontFamily: fontInput.value,
+      enabled: enableToggle.checked, // Save the toggle state!
     };
 
-    chrome.storage.sync.set({ [currentOrigin]: settings }, () => {
-      console.log('Settings saved for ' + currentOrigin);
-    });
+    chrome.storage.sync.set({ [currentOrigin]: settings });
   }
 };
 
-// Attach listeners to all inputs
-[selectorInput, widthInput, sizeInput, fontInput].forEach((el) => {
-  el.addEventListener('input', () => {
-    updateDisplays();
-    saveSettings();
-  });
-});
-
-// Clear error when user starts typing again
-selectorInput.addEventListener('keyup', clearError);
+// 3. Attach listeners to all inputs including the toggle
+[selectorInput, widthInput, sizeInput, fontInput, enableToggle].forEach(
+  (el) => {
+    el.addEventListener('input', () => {
+      updateDisplays();
+      saveSettings();
+    });
+  }
+);
